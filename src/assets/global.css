@@ -6,15 +6,19 @@ body,
   overflow: hidden;
 }
 
+/* 按需引入 Element Plus 时不会加载 el-reset.css，需在此对齐基础字体 */
+body {
+  font-family: var(--el-font-family), sans-serif;
+  background-color: var(--el-bg-color-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 .app-container {
   padding: 20px;
 }
 
-.pagination-container {
-  margin-top: 30px;
-}
-
-/* NProgress 进度条定制 */
+/* NProgress 进度条定制：nprogress.css 在本文件之后加载，同优先级下需用 !important 覆盖 */
 #nprogress .bar {
   background: var(--el-color-primary) !important;
   height: 3px !important;
@@ -30,7 +34,7 @@ body,
 :root {
   --theme-transition-x: 50vw;
   --theme-transition-y: 50vh;
-  --theme-transition-radius: 100vmax;
+  --theme-transition-radius: 150vmax;
 }
 
 ::view-transition-image-pair(root) {
@@ -41,7 +45,6 @@ body,
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
-  display: block;
 }
 
 ::view-transition-old(root) {
@@ -54,15 +57,23 @@ body,
 
 .dark::view-transition-old(root) {
   z-index: 9999;
-  animation: theme-transition-contract 400ms ease-in both;
+  animation: theme-transition-contract 400ms ease-in-out both;
 }
 
 .dark::view-transition-new(root) {
   z-index: 1;
 }
 
+/* 依赖 useDark 的 valueLight: 'light'：浅色模式下 html 才带 light 类，此动画才会生效 */
 .light::view-transition-new(root) {
-  animation: theme-transition-expand 400ms ease-in both;
+  animation: theme-transition-expand 400ms ease-in-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dark::view-transition-old(root),
+  .light::view-transition-new(root) {
+    animation: none;
+  }
 }
 
 @keyframes theme-transition-contract {

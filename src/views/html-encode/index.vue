@@ -212,7 +212,6 @@ const handleDecode = () => executeAction(decodeHtmlStr, 'HTML 解码完成')
 
 <style scoped>
 .app-container {
-  padding: 24px;
   height: 100%;
   box-sizing: border-box;
   display: flex;
