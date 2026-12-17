@@ -91,6 +91,7 @@ export default defineConfig(({ command, mode }) => {
     build: {
       outDir: 'dist/devopskit', // 构建产物放在 dist 子目录中，与压缩包分开
       sourcemap: false, // 生产环境是否生成 source map（建议为 false，减少体积、防源码泄露）
+      reportCompressedSize: false, // 跳过控制台压缩体积统计，仍由压缩插件生成 .gz 文件
       chunkSizeWarningLimit: 1500, // 触发大文件体积警告的阈值 (单位 kb)
       rolldownOptions: {
         output: {
@@ -103,52 +104,52 @@ export default defineConfig(({ command, mode }) => {
             groups: [
               {
                 name: 'element-plus',
-                test: /[\\/]node_modules[\\/].*element-plus/,
+                test: /[\\/]node_modules[\\/](?:element-plus|@element-plus)(?:[\\/]|$)/,
                 priority: 20 // 抽离 Element Plus 组件库
               },
               {
                 name: 'vue',
-                test: /[\\/]node_modules[\\/].*(\/vue\/|\/@vue\/|vue-router|@vueuse)/,
+                test: /[\\/]node_modules[\\/](?:vue|@vue|vue-router|@vueuse)(?:[\\/]|$)/,
                 priority: 20 // 抽离 Vue 核心生态（Vue, Router, VueUse 等）
               },
               {
                 name: 'mermaid',
-                test: /[\\/]node_modules[\\/].*mermaid/,
+                test: /[\\/]node_modules[\\/](?:mermaid|@mermaid-js)(?:[\\/]|$)/,
                 priority: 20 // 抽离 Mermaid 图表库
               },
               {
                 name: 'd3',
-                test: /[\\/]node_modules[\\/].*d3/,
+                test: /[\\/]node_modules[\\/]d3(?:-[^\\/]+)?(?:[\\/]|$)/,
                 priority: 20 // 抽离 D3.js 数据可视化库 (通常作为 mermaid 等的依赖)
               },
               {
                 name: 'dagre',
-                test: /[\\/]node_modules[\\/].*dagre/,
+                test: /[\\/]node_modules[\\/](?:dagre|dagre-d3-es)(?:[\\/]|$)/,
                 priority: 20 // 抽离 Dagre 布局引擎 (通常作为图表库的依赖)
               },
               {
                 name: 'china-area-data',
-                test: /[\\/]node_modules[\\/].*china-area-data/,
+                test: /[\\/]node_modules[\\/]china-area-data(?:[\\/]|$)/,
                 priority: 20 // 抽离中国行政区划数据，体积较大
               },
               {
                 name: 'fuse',
-                test: /[\\/]node_modules[\\/].*fuse\.js/,
+                test: /[\\/]node_modules[\\/]fuse\.js(?:[\\/]|$)/,
                 priority: 20 // 抽离 Fuse.js 模糊搜索库
               },
               {
                 name: 'hash-wasm',
-                test: /[\\/]node_modules[\\/].*hash-wasm/,
+                test: /[\\/]node_modules[\\/]hash-wasm(?:[\\/]|$)/,
                 priority: 20 // 抽离 hash-wasm 快速哈希计算库 (基于 WebAssembly)
               },
               {
                 name: 'vue-diff',
-                test: /[\\/]node_modules[\\/].*vue-diff/,
+                test: /[\\/]node_modules[\\/]vue-diff(?:[\\/]|$)/,
                 priority: 20 // 抽离 Vue-diff 代码差异对比组件库
               },
               {
                 name: 'figlet',
-                test: /[\\/]node_modules[\\/].*figlet/,
+                test: /[\\/]node_modules[\\/]figlet(?:[\\/]|$)/,
                 priority: 20 // 抽离 Figlet 字符画 (ASCII Art) 生成库
               },
               {
