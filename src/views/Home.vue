@@ -7,11 +7,23 @@
 
       <!-- 搜索框 -->
       <div class="search-bar">
-        <el-input v-model="searchQuery" clearable placeholder="搜索您需要的工具，例如：文本比对..." size="large">
+        <el-input
+          ref="searchInputRef"
+          v-model="searchQuery"
+          clearable
+          placeholder="搜索您需要的工具，例如：文本比对..."
+          size="large"
+          @blur="isSearchFocused = false"
+          @focus="isSearchFocused = true"
+          @keydown.enter="handleSearchEnter"
+        >
           <template #prefix>
             <el-icon class="search-prefix-icon">
               <IconEpSearch />
             </el-icon>
+          </template>
+          <template v-if="!searchQuery && !isSearchFocused" #suffix>
+            <kbd aria-hidden="true" class="search-shortcut">/</kbd>
           </template>
         </el-input>
       </div>
@@ -25,16 +37,18 @@
             <h2 class="category-title">
               <el-icon v-if="category.id === 'popular'" class="popular-icon"><IconEpStarFilled /></el-icon>
               {{ category.name }}
-              <el-button
+              <el-popconfirm
                 v-if="category.id === 'frequent'"
-                class="clear-usage"
-                type="info"
-                link
-                size="small"
-                @click="clearUsage"
+                cancel-button-text="取消"
+                confirm-button-text="清空"
+                confirm-button-type="danger"
+                title="确定清空所有常用工具记录吗？"
+                @confirm="clearUsage"
               >
-                清空记录
-              </el-button>
+                <template #reference>
+                  <el-button class="clear-usage" link size="small" type="info">清空记录</el-button>
+                </template>
+              </el-popconfirm>
             </h2>
             <el-row :gutter="16">
               <el-col
@@ -43,19 +57,30 @@
                 class="tool-col"
                 v-bind="{ xs: 24, sm: 12, md: 8, lg: 6, xl: 6 }"
               >
-                <div class="tool-card" @click="handleNavigate(tool.route)">
+                <component
+                  :is="tool.route ? 'router-link' : 'button'"
+                  class="tool-card"
+                  v-bind="tool.route ? { to: tool.route } : { type: 'button' }"
+                  @click="!tool.route && handleNavigate(tool.route)"
+                >
                   <div :style="{ background: tool.color + '1A', color: tool.color }" class="card-icon">
                     <component :is="toolIconMap[tool.icon] || defaultToolIcon" class="tool-icon" />
                   </div>
                   <div class="card-content">
                     <div class="card-header">
-                      <h3 class="tool-title">{{ tool.name }}</h3>
+                      <h3 :title="tool.name" class="tool-title">{{ tool.name }}</h3>
                       <el-tooltip
                         v-if="tool.tag"
                         :content="tool.tagTip || tagTypeHints[tool.tagType || '']"
                         placement="top"
                       >
-                        <el-tag effect="light" round size="small" v-bind="tool.tagType ? { type: tool.tagType } : {}">
+                        <el-tag
+                          class="tool-tag"
+                          effect="light"
+                          round
+                          size="small"
+                          v-bind="tool.tagType ? { type: tool.tagType } : {}"
+                        >
                           {{ tool.tag }}
                         </el-tag>
                       </el-tooltip>
@@ -65,7 +90,7 @@
                       访问 {{ tool.visitCount.toLocaleString() }} 次
                     </p>
                   </div>
-                </div>
+                </component>
               </el-col>
             </el-row>
           </div>
@@ -77,6 +102,7 @@
                 <IconEpSearch />
               </el-icon>
             </template>
+            <el-button plain size="small" type="primary" @click="clearSearch">清空搜索</el-button>
           </el-empty>
         </div>
       </el-scrollbar>
@@ -93,6 +119,8 @@ const router = useRouter()
 const { frequentTools, clearUsage } = useToolUsage()
 
 const searchQuery = ref('')
+const searchInputRef = ref(null)
+const isSearchFocused = ref(false)
 
 const flatTools = toolCategories.flatMap(category =>
   category.tools.map(tool => ({
@@ -155,6 +183,32 @@ const handleNavigate = route => {
   }
   router.push(route)
 }
+
+const clearSearch = () => {
+  searchQuery.value = ''
+  searchInputRef.value?.focus()
+}
+
+const handleSearchEnter = event => {
+  if (event?.isComposing || !searchQuery.value.trim()) return
+  const firstTool = filteredCategories.value[0]?.tools?.[0]
+  if (firstTool) {
+    handleNavigate(firstTool.route)
+  }
+}
+
+useEventListener(window, 'keydown', event => {
+  if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return
+  const target = event.target
+  if (
+    target instanceof HTMLElement &&
+    (['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName) || target.isContentEditable)
+  ) {
+    return
+  }
+  event.preventDefault()
+  searchInputRef.value?.focus()
+})
 </script>
 
 <style scoped>
@@ -166,7 +220,7 @@ const handleNavigate = route => {
   height: 100%;
   min-height: 0;
   box-sizing: border-box;
-  padding: 12px 20px;
+  padding: 12px 16px 0;
   overflow: hidden;
 }
 
@@ -253,7 +307,7 @@ const handleNavigate = route => {
   border-color: var(--el-color-primary);
   box-shadow:
     0 0 0 1px var(--el-color-primary-light-5),
-    0 8px 24px rgba(64, 158, 255, 0.15) !important;
+    0 8px 24px color-mix(in srgb, var(--el-color-primary) 18%, transparent) !important;
 }
 
 :deep(.search-bar .el-input__prefix) {
@@ -263,6 +317,23 @@ const handleNavigate = route => {
 
 .search-prefix-icon {
   font-size: 18px;
+}
+
+.search-shortcut {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 5px;
+  border: 1px solid var(--el-border-color);
+  background-color: var(--el-fill-color-light);
+  color: var(--el-text-color-secondary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1;
+  pointer-events: none;
 }
 
 .tools-section {
@@ -279,7 +350,7 @@ const handleNavigate = route => {
 }
 
 .tools-scroll-content {
-  padding: 2px 20px 16px;
+  padding: 10px 4px 16px;
   overflow-x: hidden;
 }
 
@@ -319,7 +390,8 @@ const handleNavigate = route => {
 }
 
 .visit-count {
-  margin: 8px 0 0;
+  margin: auto 0 0;
+  padding-top: 8px;
   color: var(--el-text-color-secondary);
   font-size: 12px;
 }
@@ -344,11 +416,17 @@ const handleNavigate = route => {
 .tool-card {
   display: flex;
   align-items: flex-start;
+  width: 100%;
   padding: 16px 12px;
   background-color: var(--el-bg-color);
   border-radius: 10px;
   border: 1px solid var(--el-border-color-lighter);
   cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+  appearance: none;
   transition:
     transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
     border-color 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
@@ -361,6 +439,11 @@ const handleNavigate = route => {
   transform: translateY(-2px);
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
   border-color: var(--el-color-primary-light-5);
+}
+
+.tool-card:focus-visible {
+  outline: 2px solid var(--el-color-primary);
+  outline-offset: 2px;
 }
 
 .card-icon {
@@ -387,6 +470,9 @@ const handleNavigate = route => {
 .card-content {
   flex: 1;
   min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
   /* 确保文字截断生效 */
 }
 
@@ -396,6 +482,10 @@ const handleNavigate = route => {
   justify-content: space-between;
   margin-bottom: 4px;
   gap: 6px;
+}
+
+.tool-tag {
+  flex-shrink: 0;
 }
 
 .tool-title {
@@ -480,6 +570,15 @@ html.dark .home-container::before {
   filter: blur(20px);
 }
 
+html.dark :deep(.search-bar .el-input__wrapper) {
+  background-color: var(--el-bg-color-overlay);
+  border-color: var(--el-border-color-darker);
+}
+
+html.dark :deep(.search-bar .el-input__wrapper.is-focus) {
+  border-color: var(--el-color-primary);
+}
+
 html.dark .tool-card {
   background-color: var(--el-bg-color-overlay);
   border-color: var(--el-border-color-darker);
@@ -488,5 +587,37 @@ html.dark .tool-card {
 html.dark .tool-card:hover {
   box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
   border-color: var(--el-color-primary-light-3);
+}
+
+@media (max-width: 767px) {
+  .home-container {
+    padding: 10px 8px 0;
+  }
+
+  .tools-scroll-content {
+    padding: 8px 4px 16px;
+  }
+
+  .search-shortcut {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-section,
+  .tools-section,
+  .hero-title {
+    animation: none;
+  }
+
+  .tool-card,
+  .card-icon {
+    transition: none;
+  }
+
+  .tool-card:hover,
+  .tool-card:hover .card-icon {
+    transform: none;
+  }
 }
 </style>
