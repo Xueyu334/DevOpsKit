@@ -426,6 +426,19 @@ export const toolCategories = [
         tagTip: '自定义颜色与 Logo 的二维码生成'
       },
       {
+        id: 'wechat-payment-qr',
+        name: '微信收款码美化',
+        menuTitle: '微信收款码美化',
+        desc: '本地识别微信收款码，套用卡通模板并下载高清 PNG。',
+        keywords: ['微信', '收款码', '二维码', '扫码', '美化', 'wechat', 'qr'],
+        route: '/wechat-payment-qr',
+        icon: 'Picture',
+        color: '#16A366',
+        tag: 'Util',
+        tagType: 'success',
+        tagTip: '自动识别收款码并合成卡通图片'
+      },
+      {
         id: 'mp3-cutter',
         name: 'MP3 音频截取',
         menuTitle: 'MP3 截取',

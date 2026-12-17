@@ -130,6 +130,12 @@ const routes = [
         meta: { title: '二维码生成器' }
       },
       {
+        path: '/wechat-payment-qr',
+        name: 'wechatPaymentQr',
+        component: () => import('@/views/wechat-payment-qr/index.vue'),
+        meta: { title: '微信收款码美化' }
+      },
+      {
         path: '/mermaid-editor',
         name: 'mermaidEditor',
         component: () => import('@/views/mermaid-editor/index.vue'),
