@@ -410,4 +410,85 @@ html.dark .panel-footer {
 .mb-4 {
   margin-bottom: 16px;
 }
+
+/* 触屏设备无 hover，复制按钮常显 */
+@media (hover: none) {
+  .panel-toolbar {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  .app-container {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  /* 拆开容器，让操作栏可以排在两个面板之间 */
+  .panel-container {
+    display: contents;
+  }
+
+  .left-panel {
+    order: 1;
+  }
+
+  .action-bar {
+    order: 2;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .right-panel {
+    order: 3;
+  }
+
+  .panel {
+    flex: 1 1 0;
+    min-height: 160px;
+  }
+
+  /* 16px 可避免 iOS Safari 聚焦输入框时自动放大页面 */
+  .editor-area {
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  .mb-4 {
+    margin-bottom: 0;
+  }
+
+  .options-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .options-group .el-checkbox {
+    height: 26px;
+    margin-right: 0;
+  }
+
+  /* 按钮 2 列网格：Unicode 一行、HTML 实体一行，清空单独一行右对齐 */
+  .buttons-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .buttons-group .el-button {
+    width: 100%;
+    margin-left: 0;
+    padding: 8px 6px;
+    font-size: 13px;
+  }
+
+  .buttons-group .el-button.is-link {
+    grid-column: 1 / -1;
+    justify-self: end;
+    width: auto;
+    padding: 0;
+  }
+}
 </style>

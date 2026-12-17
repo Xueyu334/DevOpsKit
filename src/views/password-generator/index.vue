@@ -38,7 +38,7 @@
             </el-form-item>
 
             <el-form-item label="生成条数">
-              <div style="display: flex; gap: 15px; width: 100%; align-items: center">
+              <div class="generate-row">
                 <el-input-number v-model="form.count" :min="1" :max="50" />
                 <el-button type="primary" style="flex: 1" @click="generatePasswords">
                   <el-icon>
@@ -249,6 +249,13 @@ const copyAll = async () => {
   margin-top: 10px;
 }
 
+.generate-row {
+  display: flex;
+  gap: 15px;
+  width: 100%;
+  align-items: center;
+}
+
 .pwd-list {
   display: flex;
   flex-direction: column;
@@ -282,5 +289,83 @@ const copyAll = async () => {
   flex: 1;
   margin-right: 15px;
   letter-spacing: 1px;
+}
+
+@media (max-width: 991px) {
+  .password-generator-container {
+    margin: 0 auto;
+    padding: 12px;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+
+  .config-card {
+    margin-bottom: 12px;
+  }
+
+  .result-card {
+    height: auto;
+  }
+
+  .pwd-list {
+    max-height: none;
+    overflow-y: visible;
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .config-card :deep(.el-card__header),
+  .config-card :deep(.el-card__body),
+  .result-card :deep(.el-card__header),
+  .result-card :deep(.el-card__body) {
+    padding: 12px 14px;
+  }
+
+  .config-card :deep(.el-form-item) {
+    margin-bottom: 12px;
+  }
+
+  .config-card :deep(.el-form-item:last-child) {
+    margin-bottom: 0;
+  }
+
+  .char-checkbox-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 8px;
+  }
+
+  .char-checkbox-group :deep(.el-checkbox__label) {
+    font-size: 13px;
+  }
+
+  .generate-row {
+    gap: 10px;
+  }
+
+  .generate-row :deep(.el-input-number) {
+    width: 120px;
+    flex-shrink: 0;
+  }
+
+  /* 16px 可避免 iOS Safari 聚焦输入框时自动放大页面 */
+  .config-card :deep(.el-input__inner) {
+    font-size: 16px;
+  }
+
+  .pwd-item {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  .pwd-text {
+    margin-right: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  .result-card :deep(.el-empty) {
+    padding: 24px 0;
+  }
 }
 </style>

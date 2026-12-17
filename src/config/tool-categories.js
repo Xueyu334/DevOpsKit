@@ -1,5 +1,7 @@
 import IconEpBrush from '~icons/ep/brush'
+import IconEpCoin from '~icons/ep/coin'
 import IconEpConnection from '~icons/ep/connection'
+import IconEpCpu from '~icons/ep/cpu'
 import IconEpCreditCard from '~icons/ep/credit-card'
 import IconEpDataAnalysis from '~icons/ep/data-analysis'
 import IconEpDocument from '~icons/ep/document'
@@ -7,49 +9,59 @@ import IconEpDocumentCopy from '~icons/ep/document-copy'
 import IconEpEditPen from '~icons/ep/edit-pen'
 import IconEpFiles from '~icons/ep/files'
 import IconEpFilter from '~icons/ep/filter'
-import IconEpFinished from '~icons/ep/finished'
+import IconEpFullScreen from '~icons/ep/full-screen'
 import IconEpGrid from '~icons/ep/grid'
+import IconEpHeadset from '~icons/ep/headset'
 import IconEpKey from '~icons/ep/key'
 import IconEpLink from '~icons/ep/link'
 import IconEpLock from '~icons/ep/lock'
 import IconEpMagicStick from '~icons/ep/magic-stick'
-import IconEpMenu from '~icons/ep/menu'
+import IconEpOdometer from '~icons/ep/odometer'
 import IconEpOperation from '~icons/ep/operation'
 import IconEpPicture from '~icons/ep/picture'
+import IconEpPictureRounded from '~icons/ep/picture-rounded'
 import IconEpPostcard from '~icons/ep/postcard'
+import IconEpShare from '~icons/ep/share'
 import IconEpSwitch from '~icons/ep/switch'
 import IconEpTickets from '~icons/ep/tickets'
 import IconEpTimer from '~icons/ep/timer'
 import IconEpTools from '~icons/ep/tools'
 import IconEpTrendCharts from '~icons/ep/trend-charts'
+import IconEpView from '~icons/ep/view'
 
 export const defaultToolIcon = IconEpTools
 
 export const toolIconMap = {
+  Brush: IconEpBrush,
+  Coin: IconEpCoin,
+  Connection: IconEpConnection,
+  Cpu: IconEpCpu,
   CreditCard: IconEpCreditCard,
+  DataAnalysis: IconEpDataAnalysis,
+  Document: IconEpDocument,
   DocumentCopy: IconEpDocumentCopy,
+  EditPen: IconEpEditPen,
+  Files: IconEpFiles,
+  Filter: IconEpFilter,
+  FullScreen: IconEpFullScreen,
+  Grid: IconEpGrid,
+  Headset: IconEpHeadset,
   Key: IconEpKey,
   Link: IconEpLink,
+  Lock: IconEpLock,
+  MagicStick: IconEpMagicStick,
+  Odometer: IconEpOdometer,
+  Operation: IconEpOperation,
+  Picture: IconEpPicture,
+  PictureRounded: IconEpPictureRounded,
   Postcard: IconEpPostcard,
+  Share: IconEpShare,
+  Switch: IconEpSwitch,
   Tickets: IconEpTickets,
   Timer: IconEpTimer,
-  Menu: IconEpMenu,
-  Brush: IconEpBrush,
-  Operation: IconEpOperation,
   Tools: IconEpTools,
-  DataAnalysis: IconEpDataAnalysis,
-  Grid: IconEpGrid,
-  Connection: IconEpConnection,
-  Picture: IconEpPicture,
-  Finished: IconEpFinished,
-  Lock: IconEpLock,
-  Document: IconEpDocument,
   TrendCharts: IconEpTrendCharts,
-  EditPen: IconEpEditPen,
-  Filter: IconEpFilter,
-  Switch: IconEpSwitch,
-  MagicStick: IconEpMagicStick,
-  Files: IconEpFiles
+  View: IconEpView
 }
 
 // Element Plus el-tag 的 type 可选值：
@@ -57,7 +69,7 @@ export const toolIconMap = {
 export const tagTypeHints = {
   danger: '高频热点 / 安全加密工具',
   primary: '研发核心 / DevOps / 文件解析工具',
-  success: '视觉 UI / 设计绘图 / 样式生成工具',
+  success: '视觉 UI / 图像设计 / 多媒体工具',
   info: '字符编解码 / 格式转义处理工具',
   warning: '时间计算 / 进制数据 / 便民效率工具'
 }
@@ -67,12 +79,12 @@ export const popularToolIds = ['json-tools', 'bead-pattern', 'text-diff', 'qrcod
 export const toolCategories = [
   {
     id: 'dev-text',
-    name: '开发与文本处理',
+    name: '开发与文本',
     menuKey: 'dev-text',
     tools: [
       {
         id: 'text-diff',
-        name: '文本比对 (Text Diff)',
+        name: '文本比对',
         menuTitle: '文本比对',
         desc: '支持大文本、多语言的代码和普通文本差异对比，提供并排和统一模式。',
         keywords: ['diff', 'text diff', 'compare', '文本对比', '差异比对', '代码比对'],
@@ -116,16 +128,29 @@ export const toolCategories = [
         desc: '支持 Mermaid 语法的实时渲染，可快速生成流程图、时序图。',
         keywords: ['mermaid', '流程图', '时序图', '甘特图', '图表生成', 'diagram', 'chart'],
         route: '/mermaid-editor',
-        icon: 'DataAnalysis',
+        icon: 'Share',
         color: '#FF9900',
         tag: 'Design',
         tagType: 'success',
         tagTip: '代码驱动流程图与架构图绘制'
       },
       {
+        id: 'regex-tester',
+        name: '正则表达式测试',
+        menuTitle: '正则测试',
+        desc: '在线测试正则表达式，支持全局、忽略大小写匹配，实时展示匹配结果及分组信息。',
+        keywords: ['regex', '正则表达式', '正则测试', '正则匹配', 'regular expression'],
+        route: '/regex-tester',
+        icon: 'Filter',
+        color: '#E6A23C',
+        tag: 'Dev',
+        tagType: 'primary',
+        tagTip: '文本正则表达式实时匹配与分组分析'
+      },
+      {
         id: 'ascii-table',
-        name: 'ASCII码对照表',
-        menuTitle: 'ASCII码对照表',
+        name: 'ASCII 码对照表',
+        menuTitle: 'ASCII 码对照表',
         desc: '查看 0-127 ASCII 对照表，包含十进制、十六进制及控制字符含义。',
         keywords: ['ascii', 'ascii table', 'ascii码', 'ascii对照表', '字符编码', '控制字符'],
         route: '/ascii-table',
@@ -149,34 +174,8 @@ export const toolCategories = [
         tagTip: 'Spring Boot 启动 Banner 艺术字生成'
       },
       {
-        id: 'regex-tester',
-        name: '正则表达式测试',
-        menuTitle: '正则测试',
-        desc: '在线测试正则表达式，支持全局、忽略大小写匹配，实时展示匹配结果及分组信息。',
-        keywords: ['regex', '正则表达式', '正则测试', '正则匹配', 'regular expression'],
-        route: '/regex-tester',
-        icon: 'Filter',
-        color: '#E6A23C',
-        tag: 'Dev',
-        tagType: 'primary',
-        tagTip: '文本正则表达式实时匹配与分组分析'
-      },
-      {
-        id: 'file-viewer',
-        name: '文件在线预览 (File Viewer)',
-        menuTitle: '文件预览',
-        desc: '支持图片、PDF、Office文档、音视频、代码、压缩包等多种本地文件在线预览。',
-        keywords: ['file viewer', 'pdf viewer', 'office preview', '文件预览', '在线预览', 'pdf预览', 'docx预览'],
-        route: '/file-viewer',
-        icon: 'Document',
-        color: '#67C23A',
-        tag: 'Media',
-        tagType: 'primary',
-        tagTip: '多格式本地文件与文档安全在线预览'
-      },
-      {
         id: 'pert-estimate',
-        name: '工作量评估 (PERT 估算)',
+        name: '工作量评估 (PERT)',
         menuTitle: '工作量评估',
         desc: '基于 PERT 三点估算法（乐观/最可能/悲观）评估工时与工作量，计算期望值、标准差与方差，支持多任务串联风险合成与置信度预测。',
         keywords: [
@@ -238,7 +237,7 @@ export const toolCategories = [
         desc: '将 Data URI 或纯 Base64 内容还原为图片预览，并支持一键下载还原后的文件。',
         keywords: ['base64 to image', 'base64转图片', '图片还原', 'base64解码图片'],
         route: '/base64-to-image',
-        icon: 'Finished',
+        icon: 'PictureRounded',
         color: '#E6A23C',
         tag: 'Codec',
         tagType: 'info',
@@ -325,22 +324,146 @@ export const toolCategories = [
     ]
   },
   {
+    id: 'media-design',
+    name: '图像与多媒体',
+    menuKey: 'media-design',
+    tools: [
+      {
+        id: 'file-viewer',
+        name: '文件在线预览',
+        menuTitle: '文件预览',
+        desc: '支持图片、PDF、Office文档、音视频、代码、压缩包等多种本地文件在线预览。',
+        keywords: ['file viewer', 'pdf viewer', 'office preview', '文件预览', '在线预览', 'pdf预览', 'docx预览'],
+        route: '/file-viewer',
+        icon: 'View',
+        color: '#67C23A',
+        tag: 'Media',
+        tagType: 'success',
+        tagTip: '多格式本地文件与文档安全在线预览'
+      },
+      {
+        id: 'qrcode-generator',
+        name: '二维码生成器',
+        menuTitle: '二维码生成器',
+        desc: '支持高度自定义颜色、Logo及尺寸的二维码生成。',
+        keywords: ['qrcode', '二维码', '二维码生成', 'qr generator', '码生成', '扫码'],
+        route: '/qrcode-generator',
+        icon: 'FullScreen',
+        color: '#8E44AD',
+        tag: 'Design',
+        tagType: 'success',
+        tagTip: '自定义颜色与 Logo 的二维码生成'
+      },
+      {
+        id: 'wechat-payment-qr',
+        name: '微信收款码美化',
+        menuTitle: '微信收款码美化',
+        desc: '本地识别微信收款码，套用卡通模板并下载高清 PNG。',
+        keywords: ['微信', '收款码', '二维码', '扫码', '美化', 'wechat', 'qr'],
+        route: '/wechat-payment-qr',
+        icon: 'Picture',
+        color: '#16A366',
+        tag: 'Design',
+        tagType: 'success',
+        tagTip: '自动识别收款码并合成卡通图片'
+      },
+      {
+        id: 'image-to-ico',
+        name: '图片转 ICO',
+        menuTitle: '图片转 ICO',
+        desc: '纯前端将 PNG、JPG、WebP、SVG 等图片转换为多尺寸 Windows/Favicon .ico 图标。',
+        keywords: ['ico', 'image to ico', 'favicon', 'svg to ico', 'png to ico', '图标转换', '图片转ico', '网站图标'],
+        route: '/image-to-ico',
+        icon: 'Picture',
+        color: '#10B981',
+        tag: 'Design',
+        tagType: 'success',
+        tagTip: '多尺寸与矢量 SVG 纯前端本地 ICO 图标生成'
+      },
+      {
+        id: 'color-converter',
+        name: '颜色转换',
+        menuTitle: '颜色转换',
+        desc: '支持 HEX 与 RGB 互相转换，提供实时取色、预览及常用 Web 安全色推荐。',
+        keywords: ['color', 'hex', 'rgb', 'rgba', 'color picker', '颜色转换', '取色器'],
+        route: '/color-converter',
+        icon: 'Brush',
+        color: '#F06292',
+        tag: 'Design',
+        tagType: 'success',
+        tagTip: 'HEX / RGB 色值互转与取色调试'
+      },
+      {
+        id: 'css-gradient',
+        name: 'CSS 渐变生成器',
+        menuTitle: 'CSS 渐变生成器',
+        desc: '在线生成线性渐变与径向渐变 CSS 代码，支持角度调整、颜色方案选择及历史记录。',
+        keywords: ['css gradient', 'linear gradient', 'radial gradient', '渐变生成器', 'css渐变', '配色方案'],
+        route: '/css-gradient',
+        icon: 'MagicStick',
+        color: '#A855F7',
+        tag: 'Design',
+        tagType: 'success',
+        tagTip: '线性与径向 CSS 渐变代码在线生成'
+      },
+      {
+        id: 'bead-pattern',
+        name: '拼豆图纸生成器',
+        menuTitle: '拼豆图纸',
+        desc: '图片转 ARTKAL 拼豆图纸，支持行列坐标、逐格色号、用料统计和 PNG / CSV 导出。',
+        keywords: ['拼豆', '拼豆坐标', '拼豆图纸', '像素画', 'bead', 'perler', 'artkal'],
+        route: '/bead-pattern',
+        icon: 'Grid',
+        color: '#E6A23C',
+        tag: 'Design',
+        tagType: 'success',
+        tagTip: '浏览器本地图片转拼豆坐标图纸与用料清单'
+      },
+      {
+        id: 'mp3-cutter',
+        name: 'MP3 音频截取',
+        menuTitle: 'MP3 截取',
+        desc: '上传 MP3 后选择时间段，支持片段实时试听并导出为 MP3。',
+        keywords: ['mp3', '音频截取', '音频剪切', '音频裁剪', 'audio cutter', '音乐剪辑'],
+        route: '/mp3-cutter',
+        icon: 'Headset',
+        color: '#22C55E',
+        tag: 'Media',
+        tagType: 'success',
+        tagTip: '浏览器本地音频剪辑与片段导出'
+      }
+    ]
+  },
+  {
     id: 'utility',
-    name: '数据转换与便民',
+    name: '计算与便民',
     menuKey: 'utility',
     tools: [
       {
-        id: 'number-case-converter',
-        name: '数字大小写转换',
-        menuTitle: '数字大小写转换',
-        desc: '数字金额与人民币中文大写双向转换，精确到分，支持负数、千分位和一键复制。',
-        keywords: ['数字大小写', '金额大写', '人民币', '大写转换', '小写转换', '财务', 'rmb', 'money'],
-        route: '/number-case-converter',
-        icon: 'CreditCard',
-        color: '#A078DA',
-        tag: 'Finance',
+        id: 'timestamp-converter',
+        name: '时间戳转换',
+        menuTitle: '时间戳转换',
+        desc: 'Unix 时间戳（秒/毫秒）与日期时间互转，支持 27 个全球时区。',
+        keywords: ['时间戳', 'timestamp', 'unix time', 'date', '日期转换', '毫秒', '时区'],
+        route: '/timestamp-converter',
+        icon: 'Timer',
+        color: '#FF7043',
+        tag: 'Time',
         tagType: 'warning',
-        tagTip: '人民币金额大小写双向转换'
+        tagTip: 'Unix 时间戳与全球 27 时区格式化'
+      },
+      {
+        id: 'base-converter',
+        name: '进制转换',
+        menuTitle: '进制转换',
+        desc: '支持 2, 8, 10, 16 进制之间的实时互相转换，支持大数与千分符格式化。',
+        keywords: ['base', 'converter', 'binary', 'hex', 'decimal', 'octal', '进制转换', '二进制', '十六进制'],
+        route: '/base-converter',
+        icon: 'Cpu',
+        color: '#409EFF',
+        tag: 'Math',
+        tagType: 'warning',
+        tagTip: '2 / 8 / 10 / 16 进制大数实时转换'
       },
       {
         id: 'temperature-converter',
@@ -367,24 +490,24 @@ export const toolCategories = [
           'reaumur'
         ],
         route: '/temperature-converter',
-        icon: 'Switch',
+        icon: 'Odometer',
         color: '#E6A23C',
         tag: 'Unit',
         tagType: 'warning',
         tagTip: '五种温标实时换算与公式参考'
       },
       {
-        id: 'bmi-calculator',
-        name: 'BMI 计算',
-        menuTitle: 'BMI 计算',
-        desc: '输入身高和体重，计算 BMI 指数，并按中国成人标准了解体重状况。',
-        keywords: ['bmi', 'BMI计算', '体质指数', '身体质量指数', '身高', '体重', '健康', '肥胖'],
-        route: '/bmi-calculator',
-        icon: 'TrendCharts',
-        color: '#67C23A',
-        tag: 'Health',
+        id: 'number-case-converter',
+        name: '数字大小写转换',
+        menuTitle: '数字大小写转换',
+        desc: '数字金额与人民币中文大写双向转换，精确到分，支持负数、千分位和一键复制。',
+        keywords: ['数字大小写', '金额大写', '人民币', '大写转换', '小写转换', '财务', 'rmb', 'money'],
+        route: '/number-case-converter',
+        icon: 'Coin',
+        color: '#A078DA',
+        tag: 'Finance',
         tagType: 'warning',
-        tagTip: '中国成人 BMI 指数与体重分类'
+        tagTip: '人民币金额大小写双向转换'
       },
       {
         id: 'loan-calculator',
@@ -400,56 +523,17 @@ export const toolCategories = [
         tagTip: '按月还款明细、提前结清与现金流 IRR 测算'
       },
       {
-        id: 'timestamp-converter',
-        name: '时间戳转换',
-        menuTitle: '时间戳转换',
-        desc: 'Unix 时间戳（秒/毫秒）与日期时间互转，支持 27 个全球时区。',
-        keywords: ['时间戳', 'timestamp', 'unix time', 'date', '日期转换', '毫秒', '时区'],
-        route: '/timestamp-converter',
-        icon: 'Timer',
-        color: '#FF7043',
-        tag: 'Time',
+        id: 'bmi-calculator',
+        name: 'BMI 计算',
+        menuTitle: 'BMI 计算',
+        desc: '输入身高和体重，计算 BMI 指数，并按中国成人标准了解体重状况。',
+        keywords: ['bmi', 'BMI计算', '体质指数', '身体质量指数', '身高', '体重', '健康', '肥胖'],
+        route: '/bmi-calculator',
+        icon: 'TrendCharts',
+        color: '#67C23A',
+        tag: 'Health',
         tagType: 'warning',
-        tagTip: 'Unix 时间戳与全球 27 时区格式化'
-      },
-      {
-        id: 'qrcode-generator',
-        name: '二维码生成器',
-        menuTitle: '二维码生成器',
-        desc: '支持高度自定义颜色、Logo及尺寸的二维码生成。',
-        keywords: ['qrcode', '二维码', '二维码生成', 'qr generator', '码生成', '扫码'],
-        route: '/qrcode-generator',
-        icon: 'Menu',
-        color: '#8E44AD',
-        tag: 'Util',
-        tagType: 'warning',
-        tagTip: '自定义颜色与 Logo 的二维码生成'
-      },
-      {
-        id: 'wechat-payment-qr',
-        name: '微信收款码美化',
-        menuTitle: '微信收款码美化',
-        desc: '本地识别微信收款码，套用卡通模板并下载高清 PNG。',
-        keywords: ['微信', '收款码', '二维码', '扫码', '美化', 'wechat', 'qr'],
-        route: '/wechat-payment-qr',
-        icon: 'Picture',
-        color: '#16A366',
-        tag: 'Util',
-        tagType: 'success',
-        tagTip: '自动识别收款码并合成卡通图片'
-      },
-      {
-        id: 'mp3-cutter',
-        name: 'MP3 音频截取',
-        menuTitle: 'MP3 截取',
-        desc: '上传 MP3 后选择时间段，支持片段实时试听并导出为 MP3。',
-        keywords: ['mp3', '音频截取', '音频剪切', '音频裁剪', 'audio cutter', '音乐剪辑'],
-        route: '/mp3-cutter',
-        icon: 'Finished',
-        color: '#22C55E',
-        tag: 'Media',
-        tagType: 'warning',
-        tagTip: '浏览器本地音频剪辑与片段导出'
+        tagTip: '中国成人 BMI 指数与体重分类'
       },
       {
         id: 'id-card-generator',
@@ -465,45 +549,6 @@ export const toolCategories = [
         tagTip: '符合 GB11643-1999 校验规则的仿真数据'
       },
       {
-        id: 'color-converter',
-        name: '颜色转换 (Color Converter)',
-        menuTitle: '颜色转换',
-        desc: '支持 HEX 与 RGB 互相转换，提供实时取色、预览及常用 Web 安全色推荐。',
-        keywords: ['color', 'hex', 'rgb', 'rgba', 'color picker', '颜色转换', '取色器'],
-        route: '/color-converter',
-        icon: 'Brush',
-        color: '#F06292',
-        tag: 'Design',
-        tagType: 'success',
-        tagTip: 'HEX / RGB 色值互转与取色调试'
-      },
-      {
-        id: 'css-gradient',
-        name: 'CSS 渐变生成器 (CSS Gradient Generator)',
-        menuTitle: 'CSS 渐变生成器',
-        desc: '在线生成线性渐变与径向渐变 CSS 代码，支持角度调整、颜色方案选择及历史记录。',
-        keywords: ['css gradient', 'linear gradient', 'radial gradient', '渐变生成器', 'css渐变', '配色方案'],
-        route: '/css-gradient',
-        icon: 'MagicStick',
-        color: '#A855F7',
-        tag: 'Design',
-        tagType: 'success',
-        tagTip: '线性与径向 CSS 渐变代码在线生成'
-      },
-      {
-        id: 'base-converter',
-        name: '进制转换 (Base Converter)',
-        menuTitle: '进制转换',
-        desc: '支持 2, 8, 10, 16 进制之间的实时互相转换，支持大数与千分符格式化。',
-        keywords: ['base', 'converter', 'binary', 'hex', 'decimal', 'octal', '进制转换', '二进制', '十六进制'],
-        route: '/base-converter',
-        icon: 'Finished',
-        color: '#409EFF',
-        tag: 'Math',
-        tagType: 'warning',
-        tagTip: '2 / 8 / 10 / 16 进制大数实时转换'
-      },
-      {
         id: 'dummy-file-generator',
         name: '测试文件生成器',
         menuTitle: '测试文件生成',
@@ -515,32 +560,6 @@ export const toolCategories = [
         tag: 'Util',
         tagType: 'warning',
         tagTip: '指定大小与填充内容的极速 txt 测试文件生成器'
-      },
-      {
-        id: 'image-to-ico',
-        name: '图片转 ICO (Image to ICO)',
-        menuTitle: '图片转 ICO',
-        desc: '纯前端将 PNG、JPG、WebP、SVG 等图片转换为多尺寸 Windows/Favicon .ico 图标。',
-        keywords: ['ico', 'image to ico', 'favicon', 'svg to ico', 'png to ico', '图标转换', '图片转ico', '网站图标'],
-        route: '/image-to-ico',
-        icon: 'Picture',
-        color: '#10B981',
-        tag: 'Design',
-        tagType: 'success',
-        tagTip: '多尺寸与矢量 SVG 纯前端本地 ICO 图标生成'
-      },
-      {
-        id: 'bead-pattern',
-        name: '拼豆图纸生成器',
-        menuTitle: '拼豆图纸',
-        desc: '图片转 ARTKAL 拼豆图纸，支持行列坐标、逐格色号、用料统计和 PNG / CSV 导出。',
-        keywords: ['拼豆', '拼豆坐标', '拼豆图纸', '像素画', 'bead', 'perler', 'artkal'],
-        route: '/bead-pattern',
-        icon: 'Grid',
-        color: '#E6A23C',
-        tag: 'Design',
-        tagType: 'success',
-        tagTip: '浏览器本地图片转拼豆坐标图纸与用料清单'
       }
     ]
   },

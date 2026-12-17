@@ -49,14 +49,14 @@
         content="仅编码/解码包含的特定组件敏感字符(如 ? & =)，取消勾选则进行整个完整 URL 的低强度编解码"
         placement="top"
       >
-        <el-checkbox v-model="options.encodeComponent">强转义模式 (URIComponent)</el-checkbox>
+        <el-checkbox v-model="options.encodeComponent" class="component-check">强转义模式 (URIComponent)</el-checkbox>
       </el-tooltip>
       <el-tooltip content="勾选后将按行执行，独立的解析异常不会影响其它行" placement="top">
-        <el-checkbox v-model="options.multiLine">多行模式</el-checkbox>
+        <el-checkbox v-model="options.multiLine" class="multi-line-check">多行模式</el-checkbox>
       </el-tooltip>
-      <el-button type="primary" @click="handleEncode">URL编码</el-button>
-      <el-button type="primary" @click="handleDecode">URL解码</el-button>
-      <el-button link type="danger" @click="handleClear">清空结果</el-button>
+      <el-button class="action-btn" type="primary" @click="handleEncode">URL编码</el-button>
+      <el-button class="action-btn" type="primary" @click="handleDecode">URL解码</el-button>
+      <el-button class="clear-btn" link type="danger" @click="handleClear">清空结果</el-button>
     </div>
   </div>
 </template>
@@ -276,5 +276,83 @@ html.dark .panel-footer {
 
 .mb-4 {
   margin-bottom: 16px;
+}
+
+/* 触屏设备无 hover，复制按钮常显 */
+@media (hover: none) {
+  .panel-toolbar {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  .app-container {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  /* 拆开容器，让操作栏可以排在两个面板之间 */
+  .panel-container {
+    display: contents;
+  }
+
+  .left-panel {
+    order: 1;
+  }
+
+  /* 操作栏 3 列网格：第一行 强转义 | 多行，第二行 编码 | 解码 | 清空 */
+  .action-bar {
+    order: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    align-items: center;
+    gap: 8px 10px;
+  }
+
+  .right-panel {
+    order: 3;
+  }
+
+  .panel {
+    flex: 1 1 0;
+    min-height: 160px;
+  }
+
+  /* 16px 可避免 iOS Safari 聚焦输入框时自动放大页面 */
+  .editor-area {
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  .mb-4 {
+    margin-bottom: 0;
+  }
+
+  .action-bar .component-check {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    justify-self: start;
+    margin-right: 0;
+  }
+
+  .action-bar .multi-line-check {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    margin-right: 0;
+  }
+
+  .action-bar .action-btn {
+    grid-row: 2;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .action-bar .clear-btn {
+    grid-column: 3;
+    grid-row: 2;
+    justify-self: end;
+    margin-left: 0;
+  }
 }
 </style>

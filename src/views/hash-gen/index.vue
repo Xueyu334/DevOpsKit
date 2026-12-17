@@ -545,4 +545,73 @@ const handleClear = () => {
   color: var(--el-text-color-primary);
   word-break: break-all;
 }
+
+/* < 1200px 两张卡片已上下堆叠：改为页面整体滚动，结果区不再内部滚动 */
+@media (max-width: 1199px) {
+  .hash-page {
+    height: auto;
+    overflow: visible;
+    gap: 10px;
+  }
+
+  .top-row {
+    row-gap: 10px;
+  }
+
+  :is(.editor-card, .config-card, .result-card) {
+    height: auto;
+  }
+
+  .result-card {
+    flex: none;
+  }
+
+  .result-panel {
+    overflow: visible;
+  }
+
+  .result-scrollbar {
+    height: auto;
+  }
+
+  .result-scrollbar :deep(.el-scrollbar__wrap) {
+    height: auto;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 767px) {
+  .hash-page {
+    padding: 12px;
+  }
+
+  :is(.editor-card, .config-card, .result-card) {
+    border-radius: 12px;
+  }
+
+  :deep(.editor-card .el-card__header),
+  :deep(.config-card .el-card__header),
+  :deep(.result-card .el-card__header),
+  :deep(.editor-card .el-card__body),
+  :deep(.config-card .el-card__body),
+  :deep(.result-card .el-card__body) {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  /* 16px 可避免 iOS Safari 聚焦输入框时自动放大页面 */
+  .hash-input :deep(.el-textarea__inner) {
+    height: 160px;
+    min-height: 160px;
+    font-size: 16px;
+  }
+
+  .result-list {
+    row-gap: 10px;
+  }
+
+  .result-item {
+    padding: 10px;
+  }
+}
 </style>
