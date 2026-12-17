@@ -46,11 +46,11 @@
 
     <div class="action-bar mb-4">
       <el-tooltip content="勾选后将按行进行独立的 Base64 编解码处理" placement="top">
-        <el-checkbox v-model="options.multiLine">多行</el-checkbox>
+        <el-checkbox v-model="options.multiLine" class="multi-line-check">多行</el-checkbox>
       </el-tooltip>
-      <el-button type="primary" @click="handleEncode">Base64编码</el-button>
-      <el-button type="primary" @click="handleDecode">Base64解码</el-button>
-      <el-button link type="danger" @click="handleClear">清空结果</el-button>
+      <el-button class="action-btn" type="primary" @click="handleEncode">Base64编码</el-button>
+      <el-button class="action-btn" type="primary" @click="handleDecode">Base64解码</el-button>
+      <el-button class="clear-btn" link type="danger" @click="handleClear">清空结果</el-button>
     </div>
   </div>
 </template>
@@ -285,5 +285,75 @@ html.dark .panel-footer {
 
 .editor-area {
   padding-bottom: 28px !important;
+}
+
+/* 触屏设备无 hover，复制按钮常显 */
+@media (hover: none) {
+  .panel-toolbar {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  .app-container {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  /* 拆开容器，让操作栏可以排在两个面板之间 */
+  .panel-container {
+    display: contents;
+  }
+
+  .left-panel {
+    order: 1;
+  }
+
+  /* 操作栏改为 2 列网格：第一行 多行 | 清空结果，第二行 编码 | 解码 */
+  .action-bar {
+    order: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 8px 10px;
+  }
+
+  .right-panel {
+    order: 3;
+  }
+
+  .panel {
+    flex: 1 1 0;
+    min-height: 160px;
+  }
+
+  /* 16px 可避免 iOS Safari 聚焦输入框时自动放大页面 */
+  .editor-area {
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  .mb-4 {
+    margin-bottom: 0;
+  }
+
+  .multi-line-check {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
+
+  .action-bar .clear-btn {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    margin-left: 0;
+  }
+
+  .action-bar .action-btn {
+    grid-row: 2;
+    width: 100%;
+    margin-left: 0;
+  }
 }
 </style>

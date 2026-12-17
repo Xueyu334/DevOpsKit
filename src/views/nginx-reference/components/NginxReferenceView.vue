@@ -301,4 +301,55 @@ html.dark .metric-card__icon-box {
     flex: 1 1 120px;
   }
 }
+
+@media (max-width: 767px) {
+  .nginx-reference-view {
+    padding: 10px 12px 16px;
+    gap: 12px;
+  }
+
+  .hero-card {
+    border-radius: 14px;
+  }
+
+  :deep(.hero-card .el-card__body) {
+    padding: 14px 16px;
+  }
+
+  .hero-card__badge {
+    font-size: 10px;
+    margin-bottom: 6px;
+  }
+
+  .hero-card__title {
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+
+  .hero-card__desc {
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .hero-card__metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .metric-card {
+    min-width: 0;
+    padding: 8px 10px;
+    gap: 6px;
+    border-radius: 10px;
+  }
+
+  .metric-card__icon-box {
+    display: none;
+  }
+
+  .metric-card__value {
+    font-size: 15px;
+  }
+}
 </style>

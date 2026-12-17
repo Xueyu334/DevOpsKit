@@ -592,4 +592,63 @@ html.dark :deep(.nginx-highlight) {
   background: rgba(245, 158, 11, 0.32);
   color: #fde047;
 }
+
+@media (max-width: 767px) {
+  .reference-card {
+    border-radius: 12px;
+  }
+
+  .reference-card:hover {
+    transform: none;
+  }
+
+  :deep(.el-card__header) {
+    padding: 12px 14px 10px;
+  }
+
+  :deep(.el-card__body) {
+    padding: 0 14px 12px;
+  }
+
+  .reference-card__header {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .reference-card__title {
+    font-size: 15px;
+    word-break: break-word;
+  }
+
+  .reference-card__desc {
+    font-size: 12.5px;
+  }
+
+  .reference-snippet__code {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .reference-scene {
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 10px;
+  }
+
+  .option-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 8px;
+  }
+
+  .option-item__key {
+    max-width: 100%;
+  }
+
+  .option-item__key code {
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+}
 </style>

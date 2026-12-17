@@ -45,11 +45,19 @@ const scrollToCategory = async categoryKey => {
   await nextTick()
 
   const target = contentRootRef.value?.querySelector(`[data-category="${categoryKey}"]`)
-  if (target && scrollbarRef.value) {
+  if (!target) return
+
+  const wrapEl = scrollbarRef.value?.wrapRef?.value || scrollbarRef.value?.wrapRef
+  if (wrapEl && wrapEl.scrollHeight > wrapEl.clientHeight && scrollbarRef.value) {
     // 启用平滑滚动，使跳转过程更自然
     scrollbarRef.value.scrollTo({
       top: target.offsetTop,
       behavior: 'smooth'
+    })
+  } else {
+    target.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
     })
   }
 }
@@ -69,7 +77,7 @@ const handleClearSearch = () => {
 <template>
   <div class="catalog-layout">
     <el-row :gutter="16">
-      <el-col v-bind="{ xs: 24, sm: 24, md: 7, lg: 6, xl: 5 }">
+      <el-col class="catalog-col-nav" v-bind="{ xs: 24, sm: 24, md: 7, lg: 6, xl: 5 }">
         <el-card class="catalog-nav" shadow="never">
           <template #header>
             <div class="catalog-nav__header">
@@ -398,5 +406,143 @@ html.dark .catalog-content {
 
 html.dark .catalog-summary {
   border-bottom-color: var(--el-border-color-darker);
+}
+
+@media (max-width: 991px) {
+  .catalog-col-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding-top: 4px;
+    background: var(--el-bg-color-page);
+  }
+
+  .catalog-nav {
+    position: static;
+    margin-bottom: 12px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  }
+
+  html.dark .catalog-nav {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  }
+
+  .catalog-nav__subtitle {
+    display: none;
+  }
+
+  .catalog-nav__menu {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 8px 12px;
+    scrollbar-width: none;
+  }
+
+  .catalog-nav__menu::-webkit-scrollbar {
+    display: none;
+  }
+
+  .catalog-nav__menu :deep(.el-menu-item) {
+    flex: 0 0 auto;
+    height: 34px;
+    line-height: 34px;
+    padding: 0 12px !important;
+    margin-bottom: 0;
+    gap: 6px;
+    border-radius: 999px;
+    border: 1px solid var(--el-border-color-lighter);
+  }
+
+  .catalog-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 0;
+  }
+
+  .catalog-toolbar__actions,
+  .catalog-search {
+    width: 100%;
+  }
+
+  .catalog-sections__scrollbar {
+    height: auto;
+  }
+
+  :deep(.catalog-sections__scrollbar .el-scrollbar__wrap) {
+    height: auto;
+    overflow: visible;
+  }
+
+  .command-section {
+    scroll-margin-top: 104px;
+  }
+}
+
+@media (max-width: 767px) {
+  .catalog-nav,
+  .catalog-content {
+    border-radius: 14px;
+  }
+
+  :deep(.el-card__header) {
+    padding: 12px 14px;
+  }
+
+  .catalog-nav :deep(.el-card__header) {
+    padding: 8px 12px;
+  }
+
+  :deep(.el-card__body) {
+    padding: 0 14px 14px;
+  }
+
+  .catalog-nav :deep(.el-card__body) {
+    padding: 0;
+  }
+
+  .catalog-nav__title,
+  .catalog-toolbar__title {
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+
+  .catalog-toolbar__subtitle {
+    font-size: 12px;
+  }
+
+  .catalog-summary {
+    gap: 6px;
+    margin: 10px 0 14px;
+    padding-bottom: 12px;
+  }
+
+  .command-section {
+    margin-bottom: 20px;
+    scroll-margin-top: 94px;
+  }
+
+  .command-section__header {
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding: 0;
+  }
+
+  .command-section__title {
+    font-size: 17px;
+  }
+
+  .command-section__desc {
+    font-size: 12px;
+    padding-left: 0;
+    margin-top: 2px;
+  }
+
+  .command-section__col {
+    margin-bottom: 12px;
+  }
 }
 </style>

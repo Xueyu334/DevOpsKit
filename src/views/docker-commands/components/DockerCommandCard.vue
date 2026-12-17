@@ -315,4 +315,57 @@ html.dark .option-item {
 html.dark .option-item:hover {
   background: rgba(255, 255, 255, 0.08);
 }
+
+@media (max-width: 767px) {
+  .command-card {
+    border-radius: 12px;
+  }
+
+  .command-card:hover {
+    transform: none;
+  }
+
+  :deep(.el-card__header) {
+    padding: 12px 14px 10px;
+  }
+
+  :deep(.el-card__body) {
+    padding: 0 14px 12px;
+  }
+
+  .command-card__header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .command-card__title {
+    font-size: 15.5px;
+  }
+
+  .command-card__desc {
+    font-size: 12.5px;
+  }
+
+  .command-card__actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .command-snippet__code {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .command-scene {
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 10px;
+  }
+
+  .option-item {
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px;
+  }
+}
 </style>
