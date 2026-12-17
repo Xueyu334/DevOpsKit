@@ -5,7 +5,7 @@
         <el-upload
           ref="uploader"
           drag
-          accept="image/png,image/jpeg,image/webp"
+          accept="image/*"
           :auto-upload="false"
           :show-file-list="false"
           :disabled="reading"
@@ -143,7 +143,7 @@ button[aria-pressed='true']::after {
   height: 20px;
   border-radius: 50%;
   background: var(--el-color-primary);
-  box-shadow: 0 0 0 2px white;
+  box-shadow: 0 0 0 2px var(--el-bg-color);
 }
 
 button[aria-pressed='true']::before {

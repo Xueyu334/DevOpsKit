@@ -12,7 +12,8 @@ export function usePaymentQr() {
   const uploadError = ref('')
   const renderError = ref('')
   const outputFile = shallowRef()
-  const preview = useObjectUrl(outputFile)
+  const downloadUrl = useObjectUrl(outputFile)
+  const preview = shallowRef('')
 
   function selectTemplate(item) {
     selected.value = item
@@ -20,6 +21,8 @@ export function usePaymentQr() {
 
   function reset() {
     originalFile.value = undefined
+    outputFile.value = undefined
+    preview.value = ''
     code.value = null
     selected.value = templates[0]
     uploadError.value = ''
@@ -55,6 +58,7 @@ export function usePaymentQr() {
     [selected, code],
     ([template, source], [, previousSource], onCleanup) => {
       outputFile.value = undefined
+      preview.value = ''
       renderError.value = ''
       rendering.value = !!source
       if (!source) return
@@ -63,9 +67,10 @@ export function usePaymentQr() {
       const delay = source === previousSource ? 150 : 0
       const timer = setTimeout(async () => {
         try {
-          const blob = await compose(template, encoder.value?.querySelector('canvas'), source, signal)
-          if (signal.aborted) return
-          outputFile.value = new File([blob], `微信收款码-${template.name}.png`, { type: 'image/png' })
+          const composed = await compose(template, encoder.value?.querySelector('canvas'), source, signal)
+          if (signal.aborted || !composed) return
+          outputFile.value = new File([composed.blob], `微信收款码-${template.name}.png`, { type: 'image/png' })
+          preview.value = composed.dataUrl
         } catch (error) {
           if (!signal.aborted) {
             renderError.value =
@@ -84,9 +89,9 @@ export function usePaymentQr() {
   )
 
   function download() {
-    if (!preview.value || !outputFile.value) return
+    if (!downloadUrl.value || !outputFile.value) return
     const link = document.createElement('a')
-    link.href = preview.value
+    link.href = downloadUrl.value
     link.download = outputFile.value.name
     link.click()
   }

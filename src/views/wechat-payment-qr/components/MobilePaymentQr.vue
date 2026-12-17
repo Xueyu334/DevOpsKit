@@ -31,7 +31,7 @@
               <span v-if="preview">长按保存图片</span>
             </small>
             <div class="actions">
-              <el-button v-if="canShare" @click="shareImage">分享</el-button>
+              <el-button v-if="canShare" size="small" @click="shareImage">分享</el-button>
               <el-button type="primary" size="small" :disabled="!preview" @click="saveVisible = true">
                 保存到相册
               </el-button>
@@ -70,10 +70,10 @@
     >
       <img class="save-image" :src="preview" :alt="selected.name + '高清收款码'" />
       <p class="save-tip">长按上方图片，选择「保存图片」或「存储图像」</p>
-      <template #footer>
+      <template v-if="!isWechat || canShare" #footer>
         <div class="save-actions">
           <el-button v-if="canShare" @click="shareImage">分享</el-button>
-          <el-button type="primary" @click="download">下载高清 PNG</el-button>
+          <el-button v-if="!isWechat" type="primary" @click="download">下载高清 PNG</el-button>
         </div>
       </template>
     </el-dialog>
@@ -92,6 +92,7 @@ const saveVisible = ref(false)
 watch(preview, () => {
   saveVisible.value = false
 })
+const isWechat = /MicroMessenger/i.test(navigator.userAgent)
 const canShare = computed(() =>
   Boolean(outputFile.value && navigator.share && navigator.canShare?.({ files: [outputFile.value] }))
 )
@@ -232,12 +233,6 @@ h3 .el-button {
   overflow-x: auto;
   scroll-snap-type: x proximity;
   gap: 8px;
-}
-
-.heading .el-button:not(.el-button--small) {
-  min-height: 42px;
-  min-width: 44px;
-  padding-inline: 10px;
 }
 
 .preview-heading {

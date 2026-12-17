@@ -1,5 +1,6 @@
 import jsQR from 'jsqr'
 
+const TEMPLATE_CACHE_LIMIT = 6
 const templateImageCache = new Map()
 
 // 按 1254 × 1254 原图记录白框内沿，忽略伸进框内的装饰。
@@ -61,14 +62,30 @@ export async function readPaymentCode(file) {
 
 async function loadTemplateImage(src, signal) {
   const cached = templateImageCache.get(src)
-  if (cached) return cached
+  if (cached) {
+    templateImageCache.delete(src)
+    templateImageCache.set(src, cached)
+    return cached
+  }
   const image = new Image()
   signal.addEventListener('abort', () => image.removeAttribute('src'), { once: true })
   image.src = src
   await image.decode()
   if (signal.aborted) return null
+  if (templateImageCache.size >= TEMPLATE_CACHE_LIMIT) {
+    templateImageCache.delete(templateImageCache.keys().next().value)
+  }
   templateImageCache.set(src, image)
   return image
+}
+
+function blobToDataUrl(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(reader.result)
+    reader.onerror = () => reject(new Error('图片导出失败，请重试'))
+    reader.readAsDataURL(blob)
+  })
 }
 
 export async function compose(template, qrCanvas, code, signal) {
@@ -104,7 +121,11 @@ export async function compose(template, qrCanvas, code, signal) {
   ) {
     throw new Error('二维码校验未通过，请更换模板或上传清晰的微信收款码原图')
   }
-  return new Promise((resolve, reject) => {
-    canvas.toBlob(blob => (blob ? resolve(blob) : reject(new Error('图片导出失败，请重试'))), 'image/png')
+  const blob = await new Promise((resolve, reject) => {
+    canvas.toBlob(pngBlob => (pngBlob ? resolve(pngBlob) : reject(new Error('图片导出失败，请重试'))), 'image/png')
   })
+  if (signal.aborted) return
+  const dataUrl = await blobToDataUrl(blob)
+  if (signal.aborted) return
+  return { blob, dataUrl }
 }
