@@ -46,7 +46,14 @@
           :alt="selected.name"
           preview-teleported
           fit="contain"
-        />
+        >
+          <template #placeholder>
+            <div v-if="!rendering" class="preview-loading" role="status">
+              <el-icon class="is-loading" :size="24"><IconEpLoading /></el-icon>
+              图片加载中…
+            </div>
+          </template>
+        </el-image>
       </template>
     </component>
     <div ref="encoder" hidden>
@@ -171,6 +178,15 @@ button[aria-pressed] img {
   width: min(100%, 560px);
   aspect-ratio: 1;
   border-radius: 10px;
+}
+
+.preview-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  color: var(--el-color-primary);
 }
 
 .el-alert {
